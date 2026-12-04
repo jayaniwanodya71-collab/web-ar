@@ -1,166 +1,214 @@
+:root {
+  --bg-black: #050507;
+  --glass-bg: rgba(255, 255, 255, 0.11);
+  --glass-bg-hover: rgba(255, 255, 255, 0.19);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --glass-highlight: rgba(255, 255, 255, 0.42);
+  --text-white: #ffffff;
+}
+
 * {
   box-sizing: border-box;
+}
+
+body.theme-black-glass {
   margin: 0;
-  padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-body.dark-theme {
-  background: radial-gradient(circle at top left, #1f1f27, #09090c 70%);
-  color: #ffffff;
   min-height: 100vh;
-  overflow: hidden;
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Screen management */
-.screen {
-  display: none;
-  width: 100vw;
-  height: 100vh;
+.hidden {
+  display: none !important;
+}
+
+/* පළවෙනි පිටුවේ White Glass Theme */
+.page-wrapper {
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 60%), var(--bg-black);
+}
+
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 var(--glass-highlight);
+  border-radius: 22px;
+  padding: 20px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.glass-btn {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-white);
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.glass-btn:hover {
+  background: var(--glass-bg-hover);
+  transform: translateY(-2px);
+}
+
+/* දෙවැනි පිටුව: කළු පසුබිමේ සුදු රේඛා සිංහයා */
+.lion-stage {
   position: fixed;
   inset: 0;
-}
-
-.screen.active {
+  z-index: 40;
+  background: var(--bg-black);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 28px;
+  padding: 20px;
 }
 
-/* White Glass Look over Dark Background */
-.glass-card {
-  width: 90%;
-  max-width: 400px;
-  padding: 2.25rem;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+.lion-svg {
+  width: min(88vw, 450px);
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.glass-card h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.4rem;
+.lion-svg.spin-in {
+  animation: lionSpinIn 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.subtitle {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.75);
-  margin-bottom: 1.75rem;
+@keyframes lionSpinIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-120px) rotate(-210deg) scale(0.45);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(10px) rotate(10deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
 }
 
-.input-group {
-  margin-bottom: 1.15rem;
+.lion-svg.roaring #lion-head {
+  animation: lionHeadRoar 0.85s ease-in-out 2;
 }
 
-.input-group label {
-  display: block;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 0.4rem;
+.lion-svg.roaring #lion-jaw {
+  animation: lionJawOpen 0.85s ease-in-out 2;
 }
 
-.input-group input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
+.lion-svg.roaring #lion-roar-waves {
+  animation: lionRoarWaves 0.85s ease-out 2;
 }
 
-.input-group input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+@keyframes lionHeadRoar {
+  0%, 100% { transform: translate(275px, 130px) rotate(0deg); }
+  45% { transform: translate(272px, 123px) rotate(-11deg); }
 }
 
-.input-group input:focus {
-  border-color: rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.16);
+@keyframes lionJawOpen {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(25deg); }
 }
 
-.btn-primary {
-  width: 100%;
-  margin-top: 0.5rem;
-  padding: 0.85rem;
-  border: none;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #0b0b0e;
+@keyframes lionRoarWaves {
+  0% { opacity: 0; transform: translateX(0) scale(0.85); }
+  40% { opacity: 0.95; transform: translateX(8px) scale(1.05); }
+  100% { opacity: 0; transform: translateX(18px) scale(1.15); }
+}
+
+.lion-svg.sitting {
+  transform: translateY(18px) scale(0.95);
+}
+
+/* Glass Camera Button */
+.glass-camera-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px 12px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 var(--glass-highlight);
+  color: var(--text-white);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.2s ease;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
-.btn-primary:hover {
-  opacity: 0.92;
+.glass-camera-btn:hover {
+  background: var(--glass-bg-hover);
+  transform: translateY(-2px);
 }
 
-.btn-primary:active {
-  transform: scale(0.98);
+.camera-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
 }
 
-/* Animation Screen */
-#animation-screen.active {
-  background: #000000;
+/* Camera & Animation Video Layer */
+.camera-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg-black);
 }
 
-.animation-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#intro-video {
+.camera-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.btn-ghost {
+.ar-video-overlay {
   position: absolute;
-  top: 24px;
-  right: 24px;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
-  color: #ffffff;
-  font-size: 0.85rem;
-  cursor: pointer;
+  left: 50%;
+  bottom: 104px;
+  transform: translateX(-50%);
+  width: min(86vw, 420px);
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
 }
 
-/* AR Screen */
-#ar-screen.active {
-  display: block;
-  background: #09090c;
-}
-
-.ar-hud {
+.camera-controls {
   position: fixed;
-  top: 20px;
-  left: 20px;
-  z-index: 10;
-  padding: 0.5rem 0.9rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-size: 0.85rem;
-}
-
-#ar-container {
-  width: 100%;
-  height: 100%;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
 }
