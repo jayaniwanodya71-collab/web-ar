@@ -1,35 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WebAR Image Tracker</title>
-<link rel="stylesheet" href="css/styles.css">
-<script type="importmap">
-{"imports":{
- "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
- "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
- "mindar-image":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js",
- "mindar-image-three":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
-}}
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebAR App</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
 </head>
-<body>
-<div id="ar"></div>
-<div id="ui">
-  <p id="status" class="glass" role="status">Choose a target image, or start with assets/targets.mind.</p>
-  <section id="setup" class="glass">
-    <h1>WebAR Image Tracker</h1>
-    <label>Target image (optional)<input id="image" type="file" accept="image/*"></label>
-    <label>Overlay video (optional, plays instead of the 3D animation)<input id="clip" type="file" accept="video/*"></label>
-    <button id="start">Start camera</button>
-  </section>
-  <nav id="controls" class="glass" hidden>
-    <button id="stop">Stop</button>
-    <button id="shutter" aria-label="Capture photo"></button>
-    <a id="save" hidden>Save photo</a>
-  </nav>
-</div>
-<script type="module" src="js/app.js"></script>
+<body class="dark-theme">
+  <!-- Glassmorphism Login Screen -->
+  <div id="login-screen" class="screen active">
+    <div class="glass-card">
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to continue to your AR experience</p>
+
+      <form id="login-form">
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Animation / Intro Screen -->
+  <div id="animation-screen" class="screen">
+    <div class="animation-wrapper">
+      <!-- Replace src with your animation video or Lottie/canvas container -->
+      <video id="intro-video" playsinline muted preload="auto">
+        <source src="assets/intro-animation.mp4" type="video/mp4" />
+      </video>
+      <button id="skip-anim-btn" class="btn-ghost">Skip</button>
+    </div>
+  </div>
+
+  <!-- Main AR / App Screen -->
+  <div id="ar-screen" class="screen">
+    <div class="ar-hud">
+      <span>AR View Ready</span>
+    </div>
+    <!-- Mount your MindAR.js scene here -->
+    <div id="ar-container"></div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
