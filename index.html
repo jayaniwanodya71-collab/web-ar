@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WebAR Image Tracker</title>
+<link rel="stylesheet" href="css/styles.css">
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+ "mindar-image":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js",
+ "mindar-image-three":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+}}
+</script>
+</head>
+<body>
+<div id="ar"></div>
+<div id="ui">
+  <p id="status" class="glass" role="status">Choose a target image, or start with assets/targets.mind.</p>
+  <section id="setup" class="glass">
+    <h1>WebAR Image Tracker</h1>
+    <label>Target image (optional)<input id="image" type="file" accept="image/*"></label>
+    <label>Overlay video (optional, plays instead of the 3D animation)<input id="clip" type="file" accept="video/*"></label>
+    <button id="start">Start camera</button>
+  </section>
+  <nav id="controls" class="glass" hidden>
+    <button id="stop">Stop</button>
+    <button id="shutter" aria-label="Capture photo"></button>
+    <a id="save" hidden>Save photo</a>
+  </nav>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
