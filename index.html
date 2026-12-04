@@ -1,54 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebAR App</title>
+  <title>WebAR Lion & Video Experience</title>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="manifest" href="manifest.json" />
 </head>
-<body class="dark-theme">
-  <!-- Glassmorphism Login Screen -->
-  <div id="login-screen" class="screen active">
-    <div class="glass-card">
-      <h1>Welcome Back</h1>
-      <p class="subtitle">Sign in to continue to your AR experience</p>
+<body class="theme-black-glass">
 
-      <form id="login-form">
-        <div class="input-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" placeholder="you@example.com" required />
-        </div>
+  <!-- පළවෙනි පිටුව (White Glass over Black Theme) -->
+  <main id="first-page" class="page-wrapper">
+    <header class="glass-surface top-bar">
+      <h1>WebAR Explorer</h1>
+      <button id="go-second-page-btn" class="glass-btn" type="button">
+        Continue to AR Stage
+      </button>
+    </header>
 
-        <div class="input-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" placeholder="••••••••" required />
-        </div>
+    <section class="glass-surface info-card">
+      <h2>Welcome</h2>
+      <p>කළු පසුබිම මත සුදු Glassmorphism තීම් එකෙන් සමන්විත පළමු පිටුව.</p>
+    </section>
+  </main>
 
-        <button type="submit" class="btn-primary">Sign In</button>
-      </form>
+  <!-- දෙවැනි පිටුව: කැරකිලා එන සිංහයා -> සිංහනාදය -> වාඩි වීම -> Glass Camera Button -->
+  <section id="second-page-stage" class="lion-stage hidden" aria-label="Lion AR Intro">
+    <svg id="lion-svg" class="lion-svg" viewBox="0 0 420 320" role="img" aria-label="White outline lion">
+      <g id="lion-body" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M110 215 L235 205 L265 155 L295 165 L285 215 L295 265 L270 265 L260 225 L165 225 L155 265 L130 265 L138 220 L110 215 Z" />
+        <path d="M112 212 Q75 185 88 150 Q94 135 106 142" />
+        <circle cx="109" cy="140" r="8" />
+      </g>
+
+      <g id="lion-head" transform="translate(275, 130)" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-25 -35 L-5 -52 L18 -45 L38 -55 L52 -32 L65 -12 L58 12 L62 35 L40 48 L15 45 L-10 52 L-28 35 L-35 12 Z" />
+        <path d="M-12 -38 L-18 -58 L4 -46" />
+        <path d="M16 -14 Q24 -20 32 -14" />
+        <path d="M34 -4 L48 -2 L42 6 L34 4 Z" />
+        <g id="lion-jaw">
+          <path d="M24 8 L46 12 L40 24 L22 18 Z" />
+          <path d="M30 6 L32 11 M38 7 L39 12 M28 11 L29 15 M35 13 L36 17" />
+        </g>
+      </g>
+
+      <g id="lion-roar-waves" stroke="#ffffff" stroke-width="2" fill="none" opacity="0">
+        <path d="M345 -5 Q362 5 345 15" />
+        <path d="M358 -14 Q382 5 358 24" />
+        <path d="M371 -23 Q402 5 371 33" />
+      </g>
+    </svg>
+
+    <button id="open-camera-btn" class="glass-camera-btn hidden" type="button">
+      <span class="camera-circle">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="#ffffff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+      </span>
+      <span>Open Camera</span>
+    </button>
+  </section>
+
+  <!-- කැමරාව / AR Video Overlay කොටස -->
+  <section id="camera-video-layer" class="camera-layer hidden">
+    <video id="camera-feed" autoplay playsinline muted class="camera-video"></video>
+    <video id="ar-overlay-video" playsinline muted loop class="ar-video-overlay"></video>
+
+    <div class="glass-surface camera-controls">
+      <button id="play-ar-video-btn" class="glass-btn" type="button">Play Animation Video</button>
+      <button id="back-from-camera-btn" class="glass-btn" type="button">Back</button>
     </div>
-  </div>
-
-  <!-- Animation / Intro Screen -->
-  <div id="animation-screen" class="screen">
-    <div class="animation-wrapper">
-      <!-- Replace src with your animation video or Lottie/canvas container -->
-      <video id="intro-video" playsinline muted preload="auto">
-        <source src="assets/intro-animation.mp4" type="video/mp4" />
-      </video>
-      <button id="skip-anim-btn" class="btn-ghost">Skip</button>
-    </div>
-  </div>
-
-  <!-- Main AR / App Screen -->
-  <div id="ar-screen" class="screen">
-    <div class="ar-hud">
-      <span>AR View Ready</span>
-    </div>
-    <!-- Mount your MindAR.js scene here -->
-    <div id="ar-container"></div>
-  </div>
+  </section>
 
   <script src="app.js"></script>
 </body>
